@@ -582,15 +582,285 @@
 
 // export default App;
 
-import React from 'react'
-import Mani from './Mani'
+// import React, { useEffect, useState } from 'react'
+// import Mani from './Mani'
+// import axios from 'axios'
 
-const App = () => {
-  return (
-    <Mani/>
+// const App = () => {
+//   const [data,setData]=useState()
+
+
+//    useEffect(()=>{
+//     axios.get("http://localhost:5000/weather")
+//     .then((res)=>{setData(res.data)})
+//    })
+//   return (
+//       <div >
+//         <table border="1"  style={{ borderCollapse: 'collapse' }}>
+//                 <thead>
+//                         <tr>
+//                         <th>Name</th>
+//                         <th>city</th>
+//                         <th>temp</th>
+//                         </tr>
+                        
+//                 </thead>
+        
+//         {data.map((i)=>{
+//             return(
+//                 <>
+//                 <tbody>
+//                     <tr>
+//                         <td>{i.name}</td>
+//                         <td>{i.city}</td>
+//                         <td>{i.temp}</td>
+//                     </tr>
+//                 </tbody>
+//                 </>
+//             )
+//         })}
+//         </table>
+//     </div> 
+//   )
+// }
+// //  manikandan
+
+// // tamil
+// export default App
+
+// import React from 'react'
+// import TextField from '@mui/material/TextField'
+// import LockIcon from '@mui/icons-material/Lock';
+// import Box from '@mui/material/Box';
+// import Paper from '@mui/material/Paper';
+
+// const App = () => {
+//   return (
+//     <center>
+//     <div style={{ marginLeft:" 10%", marginTop:"%" }}>
+//       <Paper sx={{width:"10%", width: 67,
+//           height: 67,
+//           borderRadius: 50, }} >
+//         <Box
+//         sx={{
+//           width: 67,
+//           height: 67,
+//           borderRadius: 50,
+//           bgcolor: "#6b91f283"
+//         }}
+//       />
+// </Paper>
+     
+//       <Paper elevation={7} style={{width:"20%",textAlign:"center",padding:"6%",height:"40%",margin:"10px auto  "}}>
+//          <div style={{display:"flex",flexDirection:"column",width:"100%",marginBottom:"100px",gap:"30px"}}>
+//       <TextField variant='outlined' label="UserName" helperText="userName is required" required onChange={(e)=>{console.log(e.target.value)}}/>
+//       <TextField variant='outlined' label="Password" helperText="must be more than 8 characters"required/>
+//       <button variant="contained" >Submit</button>
+//       </div>
+//       </Paper>
+    
+//     </div>
+//     </center>
+//   )
+// }
+
+// export default App
+
+
+// import Parent from "./Parent";
+
+// function App() {
+//   const student = {
+//     name: "Arun",
+//     department: "MERN Stack"
+//   };
+
+//   return <Parent student={student} />;
+// }
+
+// export default App;
+// import EmployeePage from "./EmployeePage";
+// import Paper from '@mui/material/Paper';
+// import IconButton from '@mui/material/IconButton';
+// import Badge from '@mui/material/Badge';
+// import NotificationsIcon from '@mui/icons-material/Notifications';
+
+
+
+// function App() {
+//   const employee = {
+//     name: "Priya",
+//     role: "Frontend Developer",
+//     salary: 30000,
+//     skills: ["React", "JavaScript", "CSS"]
+//   };
+
+//   return(
+//     <>
+//   <div>
+//     <IconButton aria-label="show new notifications">
+//       <Badge color="secondary" variant="dot">
+//         <NotificationsIcon />
+//       </Badge>
+//     </IconButton>
+//         <Paper elevation={12} style={{ width:"70%",
+//                                  marginLeft:"3%",
+//                                  textAlign:"center",
+//                                  marginTop:"10%",
+//                                   height:"50vh",
+//                                   background: "rgb(18 88 88)",
+            
+//                                   paddingTop:"10px"}}>
+//           <EmployeePage employee={employee} />
+
+//     </Paper>
+//    </div>
+//   </>
+//   )
+// }
+// export default App;
+
+// import UserList from "./UserList";
+// function App() {
+//   return (
+//     <div>
+//       <h1>User Directory</h1>
+//       <UserList />
+//     </div>
+//   );
+// }
+
+// export default App;/
+// import Box from '@mui/material/Box';
+// import Rating from '@mui/material/Rating';
+// import StarIcon from '@mui/icons-material/Star';
+
+// const labels: { [index: string]: string } = {
+//   0.5: 'Useless',
+//   1: 'Useless+',
+//   1.5: 'Poor',
+//   2: 'Poor+',
+//   2.5: 'Ok',
+//   3: 'Ok+',
+//   3.5: 'Good',
+//   4: 'Good+',
+//   4.5: 'Excellent',
+//   5: 'Excellent+',
+// };
+
+// export default function TextRating() {
+//   const value = 5;
+
+//   return (
+//     <Box sx={{ width: 200, display: 'flex', alignItems: 'center' }}>
+//       <Rating
+//         name="text-feedback"
+//         value={value}
+//         readOnly
+//         precision={0.5}
+//         emptyIcon={<StarIcon style={{ opacity: 0.55 }} fontSize="inherit" />}
+//       />
+//       <Box sx={{ ml: 2 }}>{labels[value]}</Box>
+//     </Box>
+//   );
+// }
+
+
+// import React from 'react'
+// import {useEffect,useState} from 'react'
+// import axios from 'axios'
+// import StudentList from './StudentList';
+
+// const App = () => {
+//   const [student, setStudent] = useState([
+//     {
+//       name:"mani",
+//       username:"manii67",
+//       email:"selvamani19782007@gmail.com",
+//       address:"kallakurichi"
+//     }
+//   ]);
+//   const [students,setStudents]=useState([])
+//   const [name,setName]=useState("");
+//   const [username,setUsername]=useState("");
+//   const [data,setData]=useState("");
+//    const [loading,setloading]=useState(true)
+
+
+//   useEffect(()=>{
+//     axios.get("https://jsonplaceholder.typicode.com/users")
+//     .then((res)=>{setStudents(res.data)})
+//    })
+  
+// .finally(()=>{
+//         setloading(false)
+//       })
+    
+//   return (
+//     <>
+//     <div>
+//       <form onSubmit={AddStudent}>
+//         <h3>Add Student</h3>
+//         <input 
+//           placeholder="Name" 
+//           value={name} 
+//           onChange={e => setName(e.target.value)} 
+//         />
+//         <input 
+//           placeholder="username" 
+//           value={username} 
+//           onChange={e => setUsername(e.target.value)} 
+//         />
+//         <button type="submit" >Add</button>
+//       </form>
+//       <StudentList data={data} />   
+//     </div>
+//     </>
+//   )
+// }
+// export default App
+
+import { useState,useEffect } from "react";
+import axios from 'axios'
+import StudentList from "./StudentList";
+import Paper from '@mui/material/Paper';
+
+function App(){
+  
+    const [students,setstudents]=useState([])
+    const [loading,setloading]=useState(true)
+     useEffect(()=>{
+      axios.get('https://jsonplaceholder.typicode.com/users')
+      
+      .then((res)=>{
+        setstudents(res.data)
+        
+      })
+      .finally(()=>{
+        setloading(false)
+      })
+     },[])
+  return(
+    <>
+    {
+    loading?<p>Loading...</p>:   
+                 <Paper elevation={6} style={{width:"50%",
+                 marginLeft:"23%",
+                 marginTop:"15%",
+                 paddingTop:"2%",
+                 height:"55vh",
+                 background:"#df3bc641",
+                 fontFamily:"-apple-system"}}>
+                <StudentList students={students} />   
+                 </Paper>
+
+    }
+    <button style={{
+      marginLeft:"90%",
+      background:"#bbd7e8"
+      
+    }} type="submit" >Add</button>
+    </>
   )
 }
-//  manikandan
-
-// tamil
-export default App
+export default App;
