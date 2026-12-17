@@ -14,10 +14,6 @@ const OrderShow = () => {
     console.log(item.data)
     const filtered_data= item.filter((i)=>i.id.toString())
 
-    
-
-      
-
   return (
     <div>
       <h2>Available Product</h2>
