@@ -820,47 +820,112 @@
 // }
 // export default App
 
-import { useState,useEffect } from "react";
-import axios from 'axios'
-import StudentList from "./StudentList";
-import Paper from '@mui/material/Paper';
+// import { useState,useEffect } from "react";
+// import axios from 'axios'
+// import StudentList from "./StudentList";
+// import Paper from '@mui/material/Paper';
 
-function App(){
+// function App(){
   
-    const [students,setstudents]=useState([])
-    const [loading,setloading]=useState(true)
-     useEffect(()=>{
-      axios.get('https://jsonplaceholder.typicode.com/users')
+//     const [students,setstudents]=useState([])
+//     const [loading,setloading]=useState(true)
+//      useEffect(()=>{
+//       axios.get('https://jsonplaceholder.typicode.com/users')
       
-      .then((res)=>{
-        setstudents(res.data)
+//       .then((res)=>{
+//         setstudents(res.data)
         
-      })
-      .finally(()=>{
-        setloading(false)
-      })
-     },[])
-  return(
-    <>
-    {
-    loading?<p>Loading...</p>:   
-                 <Paper elevation={6} style={{width:"50%",
-                 marginLeft:"23%",
-                 marginTop:"15%",
-                 paddingTop:"2%",
-                 height:"55vh",
-                 background:"#df3bc641",
-                 fontFamily:"-apple-system"}}>
-                <StudentList students={students} />   
-                 </Paper>
+//       })
+//       .finally(()=>{
+//         setloading(false)
+//       })
+//      },[])
+//   return(
+//     <>
+//     {
+//     loading?<p>Loading...</p>:   
+//                  <Paper elevation={6} style={{width:"50%",
+//                  marginLeft:"23%",
+//                  marginTop:"15%",
+//                  paddingTop:"2%",
+//                  height:"55vh",
+//                  background:"#df3bc641",
+//                  fontFamily:"-apple-system"}}>
+//                 <StudentList students={students} />   
+//                  </Paper>
 
-    }
-    <button style={{
-      marginLeft:"90%",
-      background:"#bbd7e8"
+//     }
+//     <button style={{
+//       marginLeft:"90%",
+//       background:"#bbd7e8"
       
-    }} type="submit" >Add</button>
-    </>
+//     }} type="submit" >Add</button>
+//     </>
+//   )
+// }
+// export default App;
+// import Chip from '@mui/material/Chip';
+// import Stack from '@mui/material/Stack';
+// import { useState } from 'react';
+// // import './Chips.css'
+// export default function BasicChips() {
+//     const [value, setvalue] = useState(0)
+//     function tracker(event) {
+//         setvalue(event.target.value);
+//     }
+//     return (
+//         <div>
+//             <input onChange={tracker} /><br />
+//             {value}<br />
+//             <Chip style={value > 0 || value == "confirm" || value == "process" || value == "out of delivery" || value == "deliverd" ? { width: "100px", background: "hwb(96 24% 12%)" } : { width: "100px", background: "white" }} />
+//             <Chip style={value > 24 || value == "process" || value == "out of delivery" || value == "deliverd" ? { width: "100px", background: "hwb(96 24% 12%)" } : { width: "100px", background: "white" }} />
+//             <Chip style={value > 59 || value == "out of delivery" || value == "deliverd" ? { width: "100px", background: "hwb(96 24% 12%)" } : { width: "100px", background: "white" }} />
+//             <Chip style={value > 99 || value == "deliverd" ? { width: "100px", background: "hwb(96 24% 12%)" } : { width: "100px", background: "white" }} />
+
+//         </div>
+//     )
+//   }
+
+// import React from 'react';
+// import DataSharing from './DataSharing';
+// function App() {
+//   return (
+//     <div >
+//       <DataSharing/>
+//     </div>
+//   );
+// }
+// export default App;
+
+import {React,  useState, useEffect } from 'react';
+import {Routes, Route, Link } from "react-router-dom"
+import axios from 'axios'
+
+import DataSharing from './DataSharing'
+import OrderShow from './OrderShow'
+import OrderTracking from './OrderTracking'
+import OrderAdd from './OrderAdd'
+
+function App() {
+  return (
+    <div>
+      <nav>
+        <Link to='/'>Home</Link> 
+        &nbsp;
+        <Link to='/OrderShow'>Add Product</Link> 
+        &nbsp;
+        <Link to='/Ordertracking'>Track Order</Link> &nbsp;
+        <Link to='/Updateproduct'>Update Product</Link> &nbsp;
+      </nav>
+      <h1> welcome to our E-commerce site</h1>
+      <Routes>
+        <Route path='/' element={<OrderShow/>} />
+        <Route path='/OrderShow' element={<OrderAdd />} />
+        <Route path='/OrderTracking' element={<OrderTracking/>} />
+        <Route path='/Updateproduct' element={<DataSharing/>} />
+      </Routes>
+      
+    </div>
   )
 }
-export default App;
+export default App
